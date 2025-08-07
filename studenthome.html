@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="studenthome.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>PINCO</h2>
+      <nav>
+        <ul>
+          <li><a href="dashboard.html"><i class="fas fa-clock"></i> Dashboard</a></li>
+          <li><a href="profile.html"><i class="fas fa-users"></i> Profile</a></li>
+          <li><a href="notification.html"><i class="fas fa-bell"></i> Notification</a></li>
+          <li><a href="upload document.html"><i class="fas fa-file-upload"></i> Upload Document</a></li>
+          <li><a href="reports.html"><i class="fas fa-book"></i> Reports</a></li>
+          <li><a href="create-test.html"><i class="fas fa-file-alt"></i> Create Test</a></li>
+          <li><a href="live-test.html"><i class="fas fa-file"></i> Live Test</a></li>
+          <li><a href="accountsettings.html"><i class="fas fa-user-cog"></i> Account Settings</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Top Header -->
+      <header class="top-header">
+        <div class="spacer-left"></div>
+        <div class="search-container">
+          <input type="text" placeholder="Search..." class="search-input" />
+          <i class="fas fa-search search-icon"></i>
+        </div>
+        <div class="admin-dropdown" onclick="toggleDropdown()">
+          <i class="fas fa-user-circle"></i> Koti 
+          <div class="dropdown-menu" id="dropdownMenu">
+            <a href="accountsettings.html"><i class="fas fa-cog"></i> Account Settings</a>
+            <a href="createaccount.html"><i class="fas fa-user-plus"></i> Create Account</a>
+            <a href="studentlogin.html"><i class="fas fa-sign-in-alt"></i> Sign In</a>
+            <a href="signout.html"><i class="fas fa-sign-out-alt"></i> Sign Out</a>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dashboard Cards -->
+      <section class="dashboard">
+        <h1>Dashboard</h1>
+        <div class="cards">
+          <div class="card card-blue">
+            <h2>2</h2>
+            <p>Sub Admins</p>
+            <a href="subadmin.html">More info</a>
+          </div>
+          <div class="card card-green">
+            <h2>4</h2>
+            <p>Listed Locker Types</p>
+            <a href="#">More info</a>
+          </div>
+          <div class="card card-yellow">
+            <h2>3</h2>
+            <p>Assigned Lockers</p>
+            <a href="#">More info</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function toggleDropdown() {
+      document.getElementById("dropdownMenu").classList.toggle("show");
+    }
+
+    window.addEventListener("click", function (e) {
+      const dropdown = document.getElementById("dropdownMenu");
+      const button = document.querySelector(".admin-dropdown");
+      if (!button.contains(e.target)) {
+        dropdown.classList.remove("show");
+      }
+    });
+  </script>
+</body>
+</html>

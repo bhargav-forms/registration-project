@@ -1,0 +1,129 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #03275a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  display: flex;
+  width: 90%;
+  max-width: 750px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+
+/* Contact Info Left Panel */
+.contact-info {
+  background: #0b3c5d;
+  color: #fff;
+  flex: 1;
+  padding: 40px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.contact-info h2 {
+  margin-bottom: 20px;
+  font-size: 24px;
+}
+
+.contact-info ul {
+  list-style: none;
+  margin-bottom: 30px;
+}
+
+.contact-info li {
+  margin-bottom: 15px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+}
+
+.contact-info li i {
+  margin-right: 10px;
+  color: #aad4f5;
+}
+
+.social-icons a {
+  color: #aad4f5;
+  margin-right: 15px;
+  font-size: 16px;
+  text-decoration: none;
+}
+
+.social-icons a:hover {
+  color: #fff;
+}
+
+/* Contact Form Right Panel */
+.contact-form {
+  flex: 2;
+  padding: 40px 30px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.contact-form h2 {
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.contact-form p {
+  margin-bottom: 25px;
+  color: #666;
+  font-size: 14px;
+}
+
+.contact-form form input,
+.contact-form form textarea {
+  width: 80%;
+  padding: 12px 15px;
+  margin-bottom: 20px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.contact-form form button {
+  padding: 12px 25px;
+  background: linear-gradient(to right, #334368, #2b4973);
+  border: none;
+  color: white;
+  font-weight: bold;
+  border-radius: 30px;
+  font-size: 14px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(80, 140, 255, 0.4);
+  transition: background 0.3s ease;
+}
+
+.contact-form form button:hover {
+  background: linear-gradient(to right, #304b71, #37466e);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+
+  .contact-info,
+  .contact-form {
+    padding: 30px 20px;
+  }
+}

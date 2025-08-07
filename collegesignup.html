@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>University Register</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"/>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #0b0367;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      background-color: #ffffff;
+      padding: 25px 40px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 900px;
+    }
+
+    .form-box h3 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #0033CC;
+      font-size: 24px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .form-fields label {
+      display: block;
+      margin-bottom: 5px;
+      color: #555;
+      font-weight: bold;
+    }
+
+    .form-fields input,
+    .form-fields textarea,
+    .form-fields select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      box-sizing: border-box;
+      background-color: #f9f9f9;
+    }
+
+    .form-fields textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .form-fields select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M6 8L0 0h12z' fill='%23999'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 12px 8px;
+    }
+
+    .profile-upload {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    .profile-upload img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid #ccc;
+      background-color: #f0f0f0;
+      margin-bottom: 15px;
+    }
+
+    .upload-label {
+      background-color: #007bff;
+      color: white;
+      padding: 8px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      font-size: 14px;
+    }
+
+    .upload-label:hover {
+      background-color: #0056b3;
+    }
+
+    .upload-label input[type="file"] {
+      display: none;
+    }
+
+    .buttons {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .buttons button {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 5px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 0 10px;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .buttons button:hover {
+      transform: translateY(-2px);
+    }
+
+    .edit-btn {
+      background-color: #6c757d;
+    }
+
+    .edit-btn:hover {
+      background-color: #5a6268;
+    }
+
+    .save-btn {
+      background-color: #28a745;
+    }
+
+    .save-btn:hover {
+      background-color: #218838;
+    }
+
+    @media (max-width: 768px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-upload {
+        order: -1;
+        margin-bottom: 20px;
+      }
+    }
+
+    /* Popup Modal */
+    .popup {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 999;
+    }
+
+    .popup-content {
+      background: white;
+      padding: 30px 40px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .popup-content h2 {
+      color: #28a745;
+      margin-bottom: 20px;
+    }
+
+    .popup-content button {
+      padding: 10px 20px;
+      border: none;
+      background: #28a745;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .popup-content button:hover {
+      background: #218838;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <form class="form-box" id="registration-form">
+      <h3>Register Your Account</h3>
+      <div class="form-grid">
+        <div class="form-fields">
+          <!-- Left Inputs -->
+          <label for="university-name">University Name*</label>
+          <select id="university-name" required>
+            <option value="">-- Select University --</option>
+            <option value="jntu">JNTU Hyderabad</option>
+            <option value="osmania">Osmania University</option>
+            <option value="svu">Sri Venkateswara University</option>
+            <option value="ku">Kakatiya University</option>
+            <option value="au">Andhra University</option>
+            <option value="au">Guru Nanak University</option>
+            <option value="au">JNTUH University</option>
+            <option value="au">Malla Reddy University</option>
+            <option value="au">MNR University</option>
+            <option value="au">MNR University</option>
+            <option value="au">Others</option>
+
+
+
+          </select>
+
+          <label for="faculty-count">Total No.of Faculty*</label>
+          <input type="text" id="faculty-count" required />
+
+          <label for="mtech-branches">No.of M.techs Branch Wise*</label>
+          <input type="text" id="mtech-branches" required />
+
+          <label for="rnd-projects">On going R&D Projects (if Any)*</label>
+          <input type="text" id="rnd-projects" required />
+
+          <label for="project-desc">If Yes Mention briefly the project*</label>
+          <input type="text" id="project-desc" required />
+
+          <label for="companies">Top Companies Where Your Students Placed*</label>
+          <input type="text" id="companies" required />
+
+          <label for="ctc">Average CTC Last Year*</label>
+          <input type="text" id="ctc" required />
+
+          <label for="registered-students">No.Of Students Registered This Year*</label>
+          <input type="text" id="registered-students" required />
+
+          <label for="alumni">Alumni Information*</label>
+          <input type="text" id="alumni" required />
+
+          <label for="chairman">Chairman*</label>
+          <input type="text" id="chairman" required />
+
+          <label for="email1">Email*</label>
+          <input type="text" id="email1" required />
+
+          <label for="address">Address*</label>
+          <textarea id="address" required></textarea>
+
+          <label for="placement-officer">Placement Officer*</label>
+          <input type="text" id="placement-officer" required />
+
+          <label for="email2">Email*</label>
+          <input type="text" id="email2" required />
+
+          <label for="mobile1">Mobile Number*</label>
+          <input type="text" id="mobile1" required />
+
+          <label for="principal">Principal*</label>
+          <input type="text" id="principal" required />
+
+          <label for="email3">Email*</label>
+          <input type="text" id="email3" required />
+
+          <label for="mobile2">Mobile Number*</label>
+          <input type="text" id="mobile2" required />
+
+          <label for="website">Website*</label>
+          <input type="text" id="website" required />
+
+          <label for="linkedin">LinkedIn ID*</label>
+          <input type="text" id="linkedin" required />
+        </div>
+
+        <!-- Profile Image -->
+        <div class="profile-upload">
+          <img id="profile-pic" src="https://via.placeholder.com/160" alt="" />
+          <label for="file-upload" class="upload-label">
+            Upload Photo
+            <input type="file" id="file-upload" accept="image/*" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="buttons">
+        <button type="button" class="edit-btn">Edit</button>
+        <button type="submit" class="save-btn">Save</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Popup Modal -->
+  <div class="popup" id="popup">
+    <div class="popup-content">
+      <h2>🎉 Registration Successful!</h2>
+      <button onclick="closePopup()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const fileInput = document.getElementById("file-upload");
+    const profilePic = document.getElementById("profile-pic");
+    const form = document.getElementById("registration-form");
+    const popup = document.getElementById("popup");
+
+    fileInput.addEventListener("change", function () {
+      const file = this.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          profilePic.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      popup.style.display = "flex";
+    });
+
+    function closePopup() {
+      popup.style.display = "none";
+    }
+  </script>
+</body>
+</html>
