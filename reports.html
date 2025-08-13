@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Reports</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    rel="stylesheet"
+  />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background-color: #061b61;
+      padding: 40px;
+    }
+
+    .report-container {
+      max-width: 1000px;
+      margin: auto;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      padding: 30px 40px;
+    }
+
+    .report-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .report-header h2 {
+      color: #2c3e50;
+      font-size: 28px;
+    }
+
+    .report-paragraphs {
+      margin-bottom: 30px;
+      color: #444;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .report-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+
+    .report-table th,
+    .report-table td {
+      padding: 12px 14px;
+      border: 1px solid #ddd;
+      text-align: left;
+    }
+
+    .report-table th {
+      background-color: #3498db;
+      color: white;
+    }
+
+    .report-table tbody tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 14px;
+      color: #666;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .report-container {
+        padding: 20px;
+      }
+
+      .report-header h2 {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="report-container">
+    <div class="report-header">
+      <h2>Student Submission Report</h2>
+    </div>
+
+    <div class="report-paragraphs">
+      <p>
+        Below is the summary of the documents submitted by each student in the current batch. This report reflects the upload status, document type, and date of submission.
+      </p>
+      <p>
+        Please review the entries carefully. Any discrepancies should be reported to the admin team. This report helps in verifying compliance and maintaining academic records.
+      </p>
+    </div>
+
+    <table class="report-table">
+      <thead>
+        <tr>
+          <th>Student Name</th>
+          <th>Document Type</th>
+          <th>Status</th>
+          <th>Date Submitted</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Koteswara Rao</td>
+          <td>ID Proof</td>
+          <td>Approved</td>
+          <td>2025-08-01</td>
+        </tr>
+        <tr>
+          <td>Shivani</td>
+          <td>Address Proof</td>
+          <td>Pending</td>
+          <td>2025-08-03</td>
+        </tr>
+        <tr>
+          <td>Bhuvan</td>
+          <td>Marksheet</td>
+          <td>Approved</td>
+          <td>2025-08-02</td>
+        </tr>
+        <!-- Add more rows as needed -->
+      </tbody>
+    </table>
+
+    <div class="footer-note">
+      Last updated on 2025-08-04. For internal use only.
+    </div>
+  </div>
+</body>
+</html>

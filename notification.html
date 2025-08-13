@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Notifications </title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    rel="stylesheet"
+  />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background-color: #03265a;
+      padding: 40px 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      max-width: 1000px;
+      width: 100%;
+    }
+
+    .page-title {
+      font-size: 26px;
+      font-weight: bold;
+      margin-bottom: 25px;
+      color: white;
+    }
+
+    .notifications-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .notification-card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.05);
+      transition: transform 0.2s;
+      position: relative;
+    }
+
+    .notification-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .notification-icon {
+      font-size: 24px;
+      color: #3498db;
+      margin-bottom: 10px;
+    }
+
+    .notification-title {
+      font-weight: 600;
+      font-size: 16px;
+      color: black;
+      margin-bottom: 8px;
+    }
+
+    .notification-msg {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 10px;
+    }
+
+    .notification-time {
+      font-size: 12px;
+      color: #aaa;
+      position: absolute;
+      bottom: 15px;
+      right: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="page-title">Notifications</div>
+
+    <div class="notifications-grid">
+
+      <div class="notification-card">
+        <div class="notification-icon"><i class="fas fa-bell"></i></div>
+        <div class="notification-title">System Update</div>
+        <div class="notification-msg">The server will be down for maintenance tonight.</div>
+        <div class="notification-time">Just now</div>
+      </div>
+
+      <div class="notification-card">
+        <div class="notification-icon"><i class="fas fa-user-plus"></i></div>
+        <div class="notification-title">New Registration</div>
+        <div class="notification-msg">A new user has registered on the platform.</div>
+        <div class="notification-time">10 minutes ago</div>
+      </div>
+
+      <div class="notification-card">
+        <div class="notification-icon"><i class="fas fa-envelope-open-text"></i></div>
+        <div class="notification-title">Message Received</div>
+        <div class="notification-msg">You have a message from the support team.</div>
+        <div class="notification-time">1 hour ago</div>
+      </div>
+
+      <div class="notification-card">
+        <div class="notification-icon"><i class="fas fa-calendar-check"></i></div>
+        <div class="notification-title">Event Reminder</div>
+        <div class="notification-msg">Don’t forget your meeting scheduled for tomorrow.</div>
+        <div class="notification-time">Today at 9:00 AM</div>
+      </div>
+
+      <div class="notification-card">
+        <div class="notification-icon"><i class="fas fa-lock"></i></div>
+        <div class="notification-title">Security Notice</div>
+        <div class="notification-msg">Password changed successfully for your account.</div>
+        <div class="notification-time">Yesterday</div>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

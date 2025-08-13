@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Upload Document</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    rel="stylesheet"
+  />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background-color: #062a5f;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .upload-wrapper {
+      background-color: #fff;
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      flex-direction: row;
+    }
+
+    .upload-info {
+      background-color: #3498db;
+      color: #fff;
+      flex: 1;
+      padding: 40px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .upload-info h2 {
+      font-size: 26px;
+      margin-bottom: 15px;
+    }
+
+    .upload-info p {
+      font-size: 15px;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    .upload-form {
+      flex: 1.2;
+      padding: 40px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 8px;
+      color: #333;
+    }
+
+    .form-group input[type="text"],
+    .form-group input[type="file"] {
+      width: 100%;
+      padding: 10px 14px;
+      font-size: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    .form-group input[type="file"] {
+      background-color: #fafafa;
+    }
+
+    .submit-btn {
+      margin-top: 15px;
+      padding: 12px;
+      background-color: #3498db;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .submit-btn:hover {
+      background-color: #2980b9;
+    }
+
+    .info-paragraphs {
+      margin-top: 20px;
+      font-size: 14px;
+      color: #444;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 768px) {
+      .upload-wrapper {
+        flex-direction: column;
+      }
+
+      .upload-info,
+      .upload-form {
+        padding: 30px 20px;
+      }
+
+      .upload-info h2 {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="upload-wrapper">
+    <!-- Left Panel -->
+    <div class="upload-info">
+      <h2>Upload Required Documents</h2>
+      <p>
+        To complete your registration or application, you must upload the necessary documents. These may include identity proofs, academic certificates, or other relevant files.
+      </p>
+      <p>
+        Accepted file formats: <strong>PDF, DOCX, PNG, JPG</strong>. File size must not exceed <strong>5MB</strong>.
+      </p>
+      <p>
+        Ensure your documents are clear and legible. Improper or fake documents may lead to disqualification or account suspension.
+      </p>
+    </div>
+
+    <!-- Right Panel -->
+    <div class="upload-form">
+      <div class="form-group">
+        <label for="docTitle">Document Title</label>
+        <input type="text" id="docTitle" placeholder="e.g., Address Proof, ID Card" />
+      </div>
+
+      <div class="form-group">
+        <label for="docFile">Choose File</label>
+        <input type="file" id="docFile" />
+      </div>
+
+      <button class="submit-btn">Upload Document</button>
+
+      <div class="info-paragraphs">
+        <p><strong>Note:</strong> Once the document is uploaded, it cannot be modified. Please ensure accuracy before submission.</p>
+        <p>For any assistance, contact support at <a href="mailto:support@example.com">support@example.com</a>.</p>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

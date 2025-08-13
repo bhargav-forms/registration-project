@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Company Register</title>
+  
+  <!-- Font Awesome for Camera Icon -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+  />
+
+  <style>
+    /* General Body Styles */
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #041776;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+
+    /* Form Container */
+    .container {
+      background-color: #ffffff;
+      padding: 25px 40px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 900px;
+      background-image: url('data:image/svg+xml,...'); /* Faint background pattern */
+      background-size: cover;
+    }
+
+    .form-box h3 {
+      text-align: center;
+      margin-bottom: 25px;
+      color:#0033CC;
+      font-size: 24px;
+    }
+
+    /* Main Form Grid Layout */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    /* Form Fields Styling */
+    .form-fields label {
+      display: block;
+      margin-bottom: 5px;
+      color: #555;
+      font-weight: bold;
+    }
+
+    .form-fields input,
+    .form-fields textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      box-sizing: border-box;
+      background-color: #f9f9f9;
+    }
+    
+    .form-fields input::placeholder,
+    .form-fields textarea::placeholder {
+        color: #999;
+    }
+
+    .form-fields textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+/* 
+    /* Profile Icon Upload Section */
+    .profile-upload {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-top: 15px; /* Alignment with first form field */
+    }
+  */
+    .profile-upload .upload-container {
+      position: relative;
+      width: 150px;
+      height: 150px;
+    } */
+ 
+    .profile-upload img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid #ddd;
+      background-color: #f0f0f0;
+    } */
+
+     .profile-upload .upload-button {
+      position: absolute;
+      bottom: 5px;
+      right: 5px;
+      width: 40px;
+      height: 40px;
+      background: #007bff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border: 2px solid #fff;
+      transition: background-color 0.3s;
+    } */
+    
+    /* .profile-upload .upload-button:hover { */
+        /* background-color: #0056b3; */
+    /* } */
+
+    /* .profile-upload .upload-button input[type="file"] { */
+      /* position: absolute; */
+      /* width: 100%; */
+      /* height: 100%; */
+      /* opacity: 0; */
+      /* cursor: pointer; */
+    /* } */
+    .profile-upload {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    .profile-upload img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid #ccc;
+      background-color: #f0f0f0;
+      margin-bottom: 15px;
+    }
+
+    .upload-label {
+      background-color: #007bff;
+      color: white;
+      padding: 8px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      font-size: 14px;
+    }
+
+    .upload-label:hover {
+      background-color: #0056b3;
+    }
+
+    .upload-label input[type="file"] {
+      display: none;
+    }
+
+    /* Bottom Inline Fields */
+    .bottom-fields {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .inline-input {
+      flex: 1;
+      min-width: 150px;
+    }
+
+    .inline-input label {
+      font-weight: bold;
+      color: #555;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .inline-input input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      background-color: #f9f9f9;
+    }
+
+    /* Buttons */
+    .buttons {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .buttons button {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 5px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 0 10px;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+    
+    .buttons button:hover {
+        transform: translateY(-2px);
+    }
+
+    .edit-btn {
+      background-color: #6c757d;
+    }
+    .edit-btn:hover {
+        background-color: #5a6268;
+    }
+
+    .save-btn {
+      background-color: #28a745;
+    }
+    .save-btn:hover {
+        background-color: #218838;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+        .profile-upload {
+            order: -1; /* Move profile upload to the top on small screens */
+            margin-bottom: 20px;
+        }
+    }
+  </style>
+
+</head>
+<body>
+  <div class="container">
+    <form class="form-box">
+      <h3> Register Your Account</h3>
+
+      <div class="form-grid">
+        <!-- Form Fields -->
+        <div class="form-fields">
+          <label for="company-name">Name of the Company*</label>
+          <input type="text" id="company-name" required />
+
+          <label for="year-est">Year of Establishment*</label>
+          <input type="text" id="year-est" required />
+
+          <label for="location">Location*</label>
+          <input type="text" id="location" required />
+
+          <label for="address">Address for Communication*</label>
+          <input type="text" id="address" required />
+
+          <label for="contact-person">Primary Contact Person*</label>
+          <input type="text" id="contact-person" required />
+
+          <label for="contact-number">Contact Number*</label>
+          <input type="text" id="contact-number" required />
+
+          <label for="email">Email*</label>
+          <input type="email" id="email" required />
+
+          <label for="org-type">Type of Organization*</label>
+          <input type="text" id="org-type" placeholder="Public | Private | Govt. sponsored | Others" required />
+
+          <label for="business-type">Type of Business*</label>
+          <input type="text" id="business-type" placeholder="Software | Consulting | Retail | Manufacturer | Others" required />
+
+          <label for="core-tech">Core technology of Work*</label>
+          <input type="text" id="core-tech" required />
+
+          <label for="core-activity">Brief note on Core Business activity*</label>
+          <textarea id="core-activity" required></textarea>
+
+          <label for="website">Website*</label>
+          <input type="url" id="website" required />
+
+          <label for="linkedin">LinkedIn ID*</label>
+          <input type="text" id="linkedin" required />
+        </div>
+
+        <!-- Profile Icon Upload Section
+        <div class="profile-upload">
+          <div class="upload-container">
+             Default profile icon - using a Base64 encoded SVG for reliability -->
+            <!-- <img id="profile-pic" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNTAiIGhlaWdodD0iMTUwIiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2EwYTBiMiIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMCAyMWE4IDggMCAwIDAtMTYgME0xMiAxM2E0IDQgMCAxIDAgMC04IDQgNCAwIDAgMCAwIDh6Ii8+PC9zdmc+" alt="Profile Icon" /> -->
+            <!-- <div class="upload-button"> -->
+              <!-- <input type="file" id="file-upload" accept="image/*" /> -->
+              <!-- <i class="fa fa-camera" style="color: #fff"></i> -->
+            <!-- </div> -->
+          <!-- </div> -->
+        <!-- </div> -->
+      <!-- </div>  -->
+
+      
+        <!-- Profile Image -->
+        <div class="profile-upload">
+          <img id="profile-pic" src="https://via.placeholder.com/160" alt="" />
+          <label for="file-upload" class="upload-label">
+            Upload Photo
+            <input type="file" id="file-upload" accept="image/*" />
+          </label>
+        </div
+
+       Bottom Inline Fields -->
+      <div class="bottom-fields">
+        <div class="inline-input">
+          <label for="cmmi">CMMI</label>
+          <input type="text" id="cmmi" />
+        </div>
+        <div class="inline-input">
+          <label for="certifications">Certifications</label>
+          <input type="text" id="certifications" />
+        </div>
+        <div class="inline-input">
+          <label for="ranking">Survey Ranking</label>
+          <input type="text" id="ranking" />
+        </div>
+        <!-- <div class="inline-input">
+          <label for="laurels">Govt. Laurels</label>
+          <input type="text" id="laurels" />
+        </div>
+      </div> -->
+
+      <!-- Buttons -->
+      <div class="buttons">
+        <button type="button" class="edit-btn">Edit</button>
+        <button type="submit" class="save-btn">Save</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Image Preview Script -->
+  <script>
+    const fileInput = document.getElementById("file-upload");
+    const profilePic = document.getElementById("profile-pic");
+
+    fileInput.addEventListener("change", function () {
+      const file = this.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          profilePic.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+  </script>
+</body>
+</html>
